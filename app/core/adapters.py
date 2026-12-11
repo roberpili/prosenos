@@ -1,11 +1,13 @@
 from pydantic import TypeAdapter
 
-from app.domain.schemas.data import (
+from app.domain.schemas.response_models import (
     FutbolMatchesResponse,
-    NBALeaderboardResponse,
+    FutbolStandingsResponse,
     NBAScoreboardResponse,
+    NBAStandingsResponse,
 )
 
 futbol_adapter = TypeAdapter(FutbolMatchesResponse)
 nba_adapter = TypeAdapter(NBAScoreboardResponse)
-nba_leaderboard_adapter = TypeAdapter(NBALeaderboardResponse)
+nba_standings_adapter = TypeAdapter(NBAStandingsResponse)
+futbol_standings_adapter = TypeAdapter(FutbolStandingsResponse)
