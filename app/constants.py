@@ -27,3 +27,13 @@ LEAGUES = {
     "friendly-international",
     "uefa-nations-league",
 }
+
+STANDINGS_LEAGUES = {
+    "h": "premier-league",
+    "bb": "laliga",
+    "bh": "serie-a",
+    "bbd": "brasileirao-serie-a",
+    "fhc": "uefa-champions-league",
+    "dij": "conmebol-sudamericana",
+    "hc": "liga-profesional",
+}

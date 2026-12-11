@@ -30,6 +30,9 @@ app/
 - `GET /api/v1/matches/today`
 - `GET /api/v1/matches/yesterday`
 - `GET /api/v1/matches/{day}` — date in `DD-MM-YYYY` (or `DD/MM/YYYY`) format
+- `GET /api/v1/futbol/matches/standings/{league}` — league key from
+  `STANDINGS_LEAGUES` in `app/constants.py` (for example,
+  `/api/v1/futbol/matches/standings/fhc` fetches provider league `uefa-champions-league`)
 
 WebSocket:
 

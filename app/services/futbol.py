@@ -1,7 +1,9 @@
 import asyncio
 
 from app.core.futbol import get_futbol_matches_by_date
+from app.core.standings import fetch_futbol_standings
 from app.domain.enums import Sport
+from app.domain.schemas.futbol_standing import FutbolStandings
 from app.domain.schemas.game import FutbolScraperGame
 from app.domain.schemas.match import FutbolMatch
 from app.helpers import resolve_date
@@ -36,3 +38,7 @@ async def get_futbol_matches(day: str) -> list[FutbolScraperGame]:
 
 async def poll_live_futbol_matches() -> None:
     await poll_live(Sport.FUTBOL, lambda: get_futbol_matches("today"))
+
+
+async def get_futbol_standings(league_id: str) -> list[FutbolStandings]:
+    return await asyncio.to_thread(fetch_futbol_standings, league_id)

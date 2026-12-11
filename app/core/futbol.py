@@ -1,11 +1,15 @@
 from datetime import date
 
 from app.core.adapters import futbol_adapter
-from app.core.utils import build_date_url, fetch_json, resolve_date
+from app.core.utils import (
+    build_date_url,
+    fetch_json,
+    resolve_date,
+)
 from app.domain.enums import Sport
-from app.domain.schemas.data import FutbolMatchesResponse
 from app.domain.schemas.match import FutbolMatch
-from app.mappers import map_futbol_matches
+from app.domain.schemas.response_models import FutbolMatchesResponse
+from app.services.mappers.futbol_matches import map_futbol_matches
 
 
 def fetch_futbol_matches(url: str) -> FutbolMatchesResponse:

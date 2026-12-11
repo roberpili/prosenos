@@ -24,6 +24,11 @@ if not _nba_leaderboard_url:
     raise ValueError("NBA_LEADERBOARD_URL environment variable not set")
 NBA_LEADERBOARD_URL: str = _nba_leaderboard_url
 
+_futbol_leaderboard_url = os.getenv("FUTBOL_LEADERBOARD_URL")
+if not _futbol_leaderboard_url:
+    raise ValueError("FUTBOL_LEADERBOARD_URL environment variable not set")
+FUTBOL_LEADERBOARD_URL: str = _futbol_leaderboard_url
+
 
 def build_date_url(match_date: date, sport: Sport) -> str:
     if sport == Sport.NBA:

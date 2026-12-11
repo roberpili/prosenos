@@ -1,11 +1,12 @@
 import asyncio
 import logging
 
-from app.core.nba import fetch_nba_leaderboard, get_nba_matches_by_date
+from app.core.nba import get_nba_matches_by_date
+from app.core.standings import fetch_nba_standings
 from app.domain.enums import Sport
 from app.domain.schemas.game import NBAScraperGame
-from app.domain.schemas.leaderboard import NBAStandings
 from app.domain.schemas.match import NBAMatch
+from app.domain.schemas.nba_standing import NBAStandings
 from app.helpers import resolve_date
 from app.services.poller import poll_live
 
@@ -39,5 +40,5 @@ async def poll_live_nba_matches() -> None:
     await poll_live(Sport.NBA, lambda: get_nba_matches("today"))
 
 
-async def get_nba_leaderboard() -> NBAStandings:
-    return await asyncio.to_thread(fetch_nba_leaderboard)
+async def get_nba_standings() -> NBAStandings:
+    return await asyncio.to_thread(fetch_nba_standings)
