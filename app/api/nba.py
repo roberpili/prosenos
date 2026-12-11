@@ -1,8 +1,8 @@
 from fastapi.routing import APIRouter
 
 from app.domain.schemas.game import NBAScraperGame
-from app.domain.schemas.leaderboard import NBAStandings
-from app.services.nba import get_nba_leaderboard, get_nba_matches
+from app.domain.schemas.nba_standing import NBAStandings
+from app.services.nba import get_nba_matches, get_nba_standings
 
 router = APIRouter(prefix="/api/v1/nba", tags=["nba_endpoints"])
 
@@ -31,4 +31,4 @@ async def nba_matches(day: str) -> list[NBAScraperGame]:
 # leaderboard
 @router.get("/leaderboard")
 async def nba_leaderboard() -> NBAStandings:
-    return await get_nba_leaderboard()
+    return await get_nba_standings()
