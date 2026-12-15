@@ -24,12 +24,6 @@ async def today_futbol_matches() -> list[FutbolScraperGame]:
     return await get_futbol_matches("today")
 
 
-@router.get("/{day:path}")
-async def futbol_matches(day: str) -> list[FutbolScraperGame]:
-    day = day.replace("/", "-")
-    return await get_futbol_matches(day)
-
-
 @router.get("/standings/{league}")
 async def futbol_standings(league: str) -> list[FutbolStandings]:
     if league not in STANDINGS_LEAGUES:
@@ -37,3 +31,9 @@ async def futbol_standings(league: str) -> list[FutbolStandings]:
             status_code=404, detail=f"unknown standings league: {league}"
         )
     return await get_futbol_standings(league)
+
+
+@router.get("/{day:path}")
+async def futbol_matches(day: str) -> list[FutbolScraperGame]:
+    day = day.replace("/", "-")
+    return await get_futbol_matches(day)

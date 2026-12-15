@@ -39,6 +39,7 @@ class StandingRow(BaseModel):
 
 
 class FutbolStandings(BaseModel):
+    name: str = ""
     teams: list[FutbolStandingTeam] = Field(default_factory=list)
 
 

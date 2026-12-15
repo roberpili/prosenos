@@ -7,7 +7,7 @@ from app.domain.schemas.futbol_standing import (
 FORM_MAP = {1: "W", 2: "D", 0: "L"}
 
 
-def map_futbol_standings(table: StandingsTable) -> FutbolStandings:
+def map_futbol_standings(table: StandingsTable, name: str = "") -> FutbolStandings:
     zones = {
         str(dest["color"]): str(dest["name"])
         for dest in table.destinations
@@ -47,4 +47,4 @@ def map_futbol_standings(table: StandingsTable) -> FutbolStandings:
             )
         )
 
-    return FutbolStandings(teams=teams)
+    return FutbolStandings(name=name, teams=teams)
